@@ -8,7 +8,7 @@ import onl.tesseract.core.persistence.hibernate.boutique.TPlayerInfoService;
 import onl.tesseract.creative.domain.rank.PlayerRank;
 import onl.tesseract.creative.service.rank.PlayerRankService;
 import onl.tesseract.creative.service.timeplayed.PlayerTimePlayedService;
-import onl.tesseract.lib.player.Gender;
+import onl.tesseract.lib.gender.Gender;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.springframework.scheduling.annotation.Scheduled;

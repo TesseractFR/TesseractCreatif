@@ -13,7 +13,7 @@ import onl.tesseract.creative.domain.rank.StaffRank;
 import onl.tesseract.creative.service.chat.PlayerTagHoverService;
 import onl.tesseract.creative.service.nickname.NicknameService;
 import onl.tesseract.creative.service.rank.PlayerRankService;
-import onl.tesseract.lib.player.Gender;
+import onl.tesseract.lib.gender.Gender;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;

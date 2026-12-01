@@ -6,12 +6,12 @@ import net.kyori.adventure.text.format.TextDecoration;
 import onl.tesseract.creative.controller.menu.boutique.CreativeBoutiqueMenu;
 import onl.tesseract.creative.controller.menu.boutique.PrestigeMenu;
 import onl.tesseract.creative.domain.rank.PlayerRank;
-import onl.tesseract.lib.menu.ItemBuilder;
+import onl.tesseract.lib.itembuilder.ItemBuilder;
+import onl.tesseract.lib.itembuilder.ItemLoreBuilder;
 import onl.tesseract.lib.menu.Menu;
 import onl.tesseract.lib.menu.MenuSize;
 import onl.tesseract.lib.profile.PlayerProfileService;
 import onl.tesseract.lib.service.ServiceContainer;
-import onl.tesseract.lib.util.ItemLoreBuilder;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -21,12 +21,7 @@ import java.util.EnumSet;
 
 import static net.kyori.adventure.text.format.NamedTextColor.BLUE;
 import static net.kyori.adventure.text.format.NamedTextColor.GOLD;
-import static onl.tesseract.creative.util.HeadConstante.teteApprenti;
-import static onl.tesseract.creative.util.HeadConstante.teteBatisseur;
-import static onl.tesseract.creative.util.HeadConstante.teteConcepteur;
-import static onl.tesseract.creative.util.HeadConstante.teteCreateur;
-import static onl.tesseract.creative.util.HeadConstante.teteIngenieur;
-import static onl.tesseract.creative.util.HeadConstante.teteVirtuose;
+import static onl.tesseract.creative.util.HeadConstante.*;
 
 
 public final class RankMenu extends Menu {

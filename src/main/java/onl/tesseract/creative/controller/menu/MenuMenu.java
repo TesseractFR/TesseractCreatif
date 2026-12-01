@@ -16,14 +16,14 @@ import onl.tesseract.creative.service.timeplayed.PlayerTimePlayedService;
 import onl.tesseract.creative.service.world.WorldService;
 import onl.tesseract.creative.util.CommandsBookFactory;
 import onl.tesseract.creative.util.DurationFormat;
-import onl.tesseract.lib.menu.CustomHeadItemBuilder;
-import onl.tesseract.lib.menu.ItemBuilder;
+import onl.tesseract.lib.gender.Gender;
+import onl.tesseract.lib.itembuilder.CustomHeadItemBuilder;
+import onl.tesseract.lib.itembuilder.ItemBuilder;
+import onl.tesseract.lib.itembuilder.ItemLoreBuilder;
 import onl.tesseract.lib.menu.Menu;
 import onl.tesseract.lib.menu.MenuSize;
-import onl.tesseract.lib.player.Gender;
 import onl.tesseract.lib.profile.PlayerProfileService;
 import onl.tesseract.lib.service.ServiceContainer;
-import onl.tesseract.lib.util.ItemLoreBuilder;
 import onl.tesseract.tesseractlib.menu.GenderMenu;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -37,9 +37,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import java.util.Locale;
 
-import static net.kyori.adventure.text.format.NamedTextColor.AQUA;
-import static net.kyori.adventure.text.format.NamedTextColor.GOLD;
-import static net.kyori.adventure.text.format.NamedTextColor.GREEN;
+import static net.kyori.adventure.text.format.NamedTextColor.*;
 import static onl.tesseract.lib.util.ComponentExtensionsKt.append;
 
 public final class MenuMenu extends Menu {
@@ -135,7 +133,7 @@ public final class MenuMenu extends Menu {
                     TPlayerInfoService tPlayerInfoService,
                     PlayerProfileService playerProfileService,
                     Player player) {
-        super(MenuSize.Six, Component.text("Menu du Créatif", NamedTextColor.RED, TextDecoration.BOLD));
+        super(MenuSize.Six, Component.text("Menu du Créatif", NamedTextColor.RED, TextDecoration.BOLD), null);
         this.worldService = worldService;
         this.playerRankService = playerRankService;
         this.playerTimePlayedService = playerTimePlayedService;

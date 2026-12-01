@@ -1,17 +1,16 @@
 package onl.tesseract.creative.controller.menu.boutique;
 
-import kotlin.Unit;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.format.TextDecoration;
 import onl.tesseract.core.boutique.BoutiqueService;
 import onl.tesseract.creative.service.timeplayed.PlayerTimePlayedService;
-import onl.tesseract.lib.menu.ItemBuilder;
+import onl.tesseract.lib.chat.ChatFormats;
+import onl.tesseract.lib.itembuilder.ItemBuilder;
 import onl.tesseract.lib.menu.Menu;
 import onl.tesseract.lib.menu.MenuService;
 import onl.tesseract.lib.menu.MenuSize;
 import onl.tesseract.lib.profile.PlayerProfileService;
-import onl.tesseract.lib.util.ChatFormats;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
@@ -19,11 +18,7 @@ import java.util.EnumSet;
 import java.util.UUID;
 import java.util.function.Consumer;
 
-import static net.kyori.adventure.text.format.NamedTextColor.BLUE;
-import static net.kyori.adventure.text.format.NamedTextColor.DARK_AQUA;
-import static net.kyori.adventure.text.format.NamedTextColor.GOLD;
-import static net.kyori.adventure.text.format.NamedTextColor.GRAY;
-import static net.kyori.adventure.text.format.NamedTextColor.YELLOW;
+import static net.kyori.adventure.text.format.NamedTextColor.*;
 import static onl.tesseract.lib.util.ComponentExtensionsKt.append;
 
 public abstract class BoutiqueCoreMenu extends Menu {
@@ -65,7 +60,7 @@ public abstract class BoutiqueCoreMenu extends Menu {
         fill(
             new ItemBuilder(Material.GRAY_STAINED_GLASS_PANE).name(" ")
                     .build());
-        addBoutiqueButton(player, getSize().getSize() - 5);
+        addBoutiqueButton(player, getSize() - 5);
     }
 
     public void addBoutiqueButton(Player player, int slot) {
@@ -120,7 +115,6 @@ public abstract class BoutiqueCoreMenu extends Menu {
             player, message, this, () -> {
                 withdrawMarketCurrency(player.getUniqueId(), price);
                 consumer.accept(price);
-                return Unit.INSTANCE;
             });
     }
 
@@ -147,7 +141,6 @@ public abstract class BoutiqueCoreMenu extends Menu {
             player, message, this, () -> {
                 withdrawLysTemporel(player.getUniqueId(), price);
                 consumer.accept(price);
-                return Unit.INSTANCE;
             });
     }
 

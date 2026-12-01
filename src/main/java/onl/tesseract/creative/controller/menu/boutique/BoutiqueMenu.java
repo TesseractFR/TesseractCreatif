@@ -4,7 +4,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import onl.tesseract.core.boutique.menu.GlobalBoutiqueMenu;
-import onl.tesseract.lib.menu.ItemBuilder;
+import onl.tesseract.lib.itembuilder.ItemBuilder;
 import onl.tesseract.lib.menu.Menu;
 import onl.tesseract.lib.menu.MenuSize;
 import org.bukkit.Material;
@@ -50,7 +50,7 @@ public final class BoutiqueMenu extends BoutiqueCoreMenu {
                     .build(),
             event -> new CreativeBoutiqueMenu(getPlayer(), this).open(viewer)
         );
-        addBoutiqueButton(getPlayer(), getSize().getSize() - 5);
+        addBoutiqueButton(getPlayer(), getSize() - 5);
         addBackButton();
         addCloseButton();
     }

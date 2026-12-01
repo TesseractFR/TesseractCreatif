@@ -6,7 +6,7 @@ import onl.tesseract.core.title.Title;
 import onl.tesseract.core.title.TitleService;
 import onl.tesseract.creative.domain.plot.RankPlot;
 import onl.tesseract.creative.util.HeadConstante;
-import onl.tesseract.lib.menu.CustomHeadItemBuilder;
+import onl.tesseract.lib.itembuilder.CustomHeadItemBuilder;
 import onl.tesseract.lib.service.ServiceContainer;
 
 public enum PlayerRank implements Rank {

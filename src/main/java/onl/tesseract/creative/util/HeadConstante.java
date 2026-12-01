@@ -1,7 +1,7 @@
 package onl.tesseract.creative.util;
 
-import onl.tesseract.lib.menu.CustomHeadItemBuilder;
-import onl.tesseract.lib.menu.ItemBuilder;
+import onl.tesseract.lib.itembuilder.CustomHeadItemBuilder;
+import onl.tesseract.lib.itembuilder.ItemBuilder;
 import org.bukkit.Material;
 
 public final class HeadConstante {

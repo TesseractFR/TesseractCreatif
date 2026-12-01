@@ -9,7 +9,7 @@ import onl.tesseract.commandBuilder.annotation.Env;
 import onl.tesseract.creative.controller.command.argument.PlayerHomeNameArg;
 import onl.tesseract.creative.repository.hibernate.home.entity.NoHomeFoundException;
 import onl.tesseract.creative.service.home.HomeService;
-import onl.tesseract.lib.util.ChatFormats;
+import onl.tesseract.lib.chat.ChatFormats;
 import org.bukkit.entity.Player;
 import org.springframework.stereotype.Component;
 

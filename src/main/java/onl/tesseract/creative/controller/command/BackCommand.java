@@ -36,9 +36,9 @@ public class BackCommand extends CommandContext implements Listener {
         Location lastLocation = lastLocations.get(sender.getUniqueId());
         if (lastLocation != null) {
             sender.teleport(lastLocation);
-            sender.sendMessage(LanguageManager.INSTANCE.get("creative.command.back.success", sender.getUniqueId()));
+            sender.sendMessage(LanguageManager.get("creative.command.back.success", sender.getUniqueId()));
         } else {
-            sender.sendMessage(LanguageManager.INSTANCE.get("creative.command.back.fail", sender.getUniqueId()));
+            sender.sendMessage(LanguageManager.get("creative.command.back.fail", sender.getUniqueId()));
         }
     }
 

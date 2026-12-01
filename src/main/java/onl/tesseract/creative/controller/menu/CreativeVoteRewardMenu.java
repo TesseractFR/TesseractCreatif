@@ -5,10 +5,10 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import onl.tesseract.core.vote.AVoteRewardMenu;
 import onl.tesseract.creative.service.timeplayed.PlayerTimePlayedService;
-import onl.tesseract.lib.menu.ItemBuilder;
+import onl.tesseract.lib.chat.ChatFormats;
+import onl.tesseract.lib.itembuilder.ItemBuilder;
 import onl.tesseract.lib.menu.Menu;
 import onl.tesseract.lib.menu.MenuSize;
-import onl.tesseract.lib.util.ChatFormats;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -29,7 +29,7 @@ public final class CreativeVoteRewardMenu extends AVoteRewardMenu {
 
     @Override
     public void placeButtons(Player viewer) {
-        fill(new ItemBuilder(Material.GRAY_STAINED_GLASS_PANE, " ", null).build());
+        fill(new ItemBuilder(Material.GRAY_STAINED_GLASS_PANE, " ").build());
         addBackButton();
         addCloseButton();
 

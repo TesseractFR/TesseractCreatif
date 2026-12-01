@@ -1,11 +1,10 @@
 package onl.tesseract.creative.service.tpa;
 
-import kotlin.Unit;
 import net.kyori.adventure.text.Component;
 import onl.tesseract.creative.Creative;
 import onl.tesseract.lib.chat.ChatEntryService;
+import onl.tesseract.lib.chat.ChatFormats;
 import onl.tesseract.lib.translation.LanguageManager;
-import onl.tesseract.lib.util.ChatFormats;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.springframework.stereotype.Service;
@@ -48,7 +47,7 @@ public class TpaService {
         boolean isTpaHere
     ) {
         if (dest.getName().isEmpty()) {
-            sender.sendMessage(plus(ChatFormats.CHAT_ERROR, LanguageManager.INSTANCE.get("creative.tpa_manager.no_player", sender)));
+            sender.sendMessage(plus(ChatFormats.CHAT_ERROR, LanguageManager.get("creative.tpa_manager.no_player", sender)));
             return false;
         }
 
@@ -68,7 +67,7 @@ public class TpaService {
         if (lastUse != null && Duration.between(lastUse, Instant.now()).compareTo(duration) < 0) {
             Duration remaining = duration.minus(Duration.between(lastUse, Instant.now()));
             sender.sendMessage(
-                plus(ChatFormats.CHAT_ERROR, LanguageManager.INSTANCE.get("creative.tpa_manager.on_cooldown", Collections.singletonMap("duration", formatTime(remaining)), sender))
+                    plus(ChatFormats.CHAT_ERROR, LanguageManager.get("creative.tpa_manager.on_cooldown", Collections.singletonMap("duration", formatTime(remaining)), sender))
             );
             return true;
         }
@@ -83,13 +82,13 @@ public class TpaService {
         String srcAcceptKey = isTpaHere ? "creative.tpa_manager.src_accept_here" : "creative.tpa_manager.src_accept";
         String doneKey = isTpaHere ? "creative.tpa_manager.done_here" : "creative.tpa_manager.done";
 
-        sender.sendMessage(plus(ChatFormats.CHAT, LanguageManager.INSTANCE.get(sendKey, sender)));
-        dest.sendMessage(plus(ChatFormats.CHAT, LanguageManager.INSTANCE.get(askKey, Collections.singletonMap("player", sender.displayName()), dest)));
-        Component acceptButton = LanguageManager.INSTANCE.get("lib.chat.accept", dest)
+        sender.sendMessage(plus(ChatFormats.CHAT, LanguageManager.get(sendKey, sender)));
+        dest.sendMessage(plus(ChatFormats.CHAT, LanguageManager.get(askKey, Collections.singletonMap("player", sender.displayName()), dest)));
+        Component acceptButton = Component.text(LanguageManager.get("lib.chat.accept", dest))
                 .clickEvent(
                     chatEntryService.clickCommand(dest, () -> {
-                        dest.sendMessage(plus(ChatFormats.CHAT_SUCCESS, LanguageManager.INSTANCE.get(destAcceptKey, Collections.singletonMap("player", sender.displayName()), dest)));
-                        sender.sendMessage(plus(ChatFormats.CHAT_SUCCESS, LanguageManager.INSTANCE.get(srcAcceptKey, sender)));
+                        dest.sendMessage(plus(ChatFormats.CHAT_SUCCESS, LanguageManager.get(destAcceptKey, Collections.singletonMap("player", sender.displayName()), dest)));
+                        sender.sendMessage(plus(ChatFormats.CHAT_SUCCESS, LanguageManager.get(srcAcceptKey, sender)));
 
                         new BukkitRunnable() {
                             @Override
@@ -101,18 +100,16 @@ public class TpaService {
                                 }
                                 requestsCooldowns.remove(sender.getUniqueId());
                                 teleportCooldowns.put(sender.getUniqueId(), Instant.now());
-                                sender.sendMessage(plus(ChatFormats.CHAT_SUCCESS, LanguageManager.INSTANCE.get(doneKey, dest)));
+                                sender.sendMessage(plus(ChatFormats.CHAT_SUCCESS, LanguageManager.get(doneKey, dest)));
                             }
                         }.runTaskLater(Creative.getPluginInstance(), 5);
-                        return Unit.INSTANCE;
                     }));
 
-        Component denyButton = LanguageManager.INSTANCE.get("lib.chat.decline", dest)
+        Component denyButton = Component.text(LanguageManager.get("lib.chat.decline", dest))
                 .clickEvent(chatEntryService.clickCommand(dest, () -> {
                     dest.sendMessage(plus(ChatFormats.CHAT_ERROR, "Demande refusée."));
                     sender.sendMessage(plus(ChatFormats.CHAT_ERROR, "Demande refusée."));
                     requestsCooldowns.remove(sender.getUniqueId());
-                    return Unit.INSTANCE;
                 }));
 
         dest.sendMessage(acceptButton.append(Component.text(" "))
