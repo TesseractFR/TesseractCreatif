@@ -48,7 +48,7 @@ public class PlayerTimePlayedInfoEntity {
      * Constructeur sans argument (valeurs par défaut identiques à la version Kotlin), requis par JPA.
      */
     public PlayerTimePlayedInfoEntity() {
-        this(UUID.randomUUID(), Duration.ZERO, Duration.ZERO, 0, Duration.ofMinutes(10));
+        this(UUID.randomUUID(), Duration.ZERO, Duration.ZERO, 0, Duration.ofMinutes(5));
     }
 
     public PlayerTimePlayedInfoEntity(UUID uuid, Duration timePlayed, Duration timeBougth, int temporalLys,
