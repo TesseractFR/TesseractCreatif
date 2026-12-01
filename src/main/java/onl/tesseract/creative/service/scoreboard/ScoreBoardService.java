@@ -9,6 +9,9 @@ import onl.tesseract.creative.service.rank.PlayerRankService;
 import onl.tesseract.creative.service.timeplayed.PlayerTimePlayedService;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
@@ -18,7 +21,7 @@ import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
 @Service
-public class ScoreBoardService {
+public class ScoreBoardService implements Listener {
 
     private final PlayerRankService playerRankService;
     private final TPlayerInfoService tplayerInfoService;
@@ -42,6 +45,12 @@ public class ScoreBoardService {
 
     public void removePlayer(Player player) {
         boards.remove(player);
+        playerScoreboardStatus.remove(player.getUniqueId());
+    }
+
+    @EventHandler
+    public void onPlayerQuit(PlayerQuitEvent event) {
+        removePlayer(event.getPlayer());
     }
 
     private Board createBoard(Player player, Class<? extends Board> clazz) {
