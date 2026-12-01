@@ -10,7 +10,6 @@ public class DurationConverter implements AttributeConverter<Duration, Long> {
 
     @Override
     public Long convertToDatabaseColumn(Duration duration) {
-        System.out.print(duration.toSeconds());
         return duration.toSeconds();
     }
 
