@@ -126,7 +126,7 @@ public abstract class BoutiqueCoreMenu extends Menu {
         if (!(amount > 0)) {
             throw new IllegalArgumentException("Amount must be greater than zero!");
         }
-        if (!(getMarketCurrency(uuid) > amount)) {
+        if (!(getMarketCurrency(uuid) >= amount)) {
             throw new IllegalArgumentException("Player don't have enough MarketCurrency!");
         }
         boutiqueService.addMarketCurrency(uuid, -amount);
