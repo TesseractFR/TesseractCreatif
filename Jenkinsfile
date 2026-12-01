@@ -1,1 +1,1 @@
-mavenPipeline(sonarName: 'Mon projet', archive: 'target/*.jar')
+mavenPipeline(sonarName: 'TesseractCreative', archive: 'target/*.jar')

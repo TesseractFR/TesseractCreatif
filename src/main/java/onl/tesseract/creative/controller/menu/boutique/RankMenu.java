@@ -73,7 +73,7 @@ public final class RankMenu extends BoutiqueCoreMenu {
             .newline()
             .newline()
             .append("Virtuose ", NamedTextColor.AQUA, EnumSet.of(TextDecoration.ITALIC, TextDecoration.BOLD))
-            .append(": 2500 lys d'or pour tous les grades, puis 1500 à partir de ", GRAY, TextDecoration.ITALIC)
+                        .append(": 2400 lys d'or pour tous les grades, puis 1500 à partir de ", GRAY, TextDecoration.ITALIC)
             .append("Bâtisseur", NamedTextColor.BLUE, EnumSet.of(TextDecoration.ITALIC, TextDecoration.BOLD))
             .append(".", GRAY, TextDecoration.ITALIC)
             .newline()
