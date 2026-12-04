@@ -38,8 +38,9 @@ public class BukkitScheduledTimerFuture implements ScheduledFuture<Void> {
 
     @Override
     public long getDelay(TimeUnit unit) {
-        long nextIn = (Instant.now().toEpochMilli() - startTime.toEpochMilli()) % period.toMillis();
-        return Duration.ofMillis(nextIn).get(unit.toChronoUnit());
+        long elapsedInPeriod = Math.floorMod(Instant.now().toEpochMilli() - startTime.toEpochMilli(), period.toMillis());
+        long remaining = period.toMillis() - elapsedInPeriod;
+        return unit.convert(remaining, TimeUnit.MILLISECONDS);
     }
 
     @Override
