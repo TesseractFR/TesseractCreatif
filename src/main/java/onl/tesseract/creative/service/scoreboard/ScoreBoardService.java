@@ -45,7 +45,8 @@ public class ScoreBoardService implements Listener {
 
     public void removePlayer(Player player) {
         boards.remove(player);
-        playerScoreboardStatus.remove(player.getUniqueId());
+        // On garde le choix « scoreboard masqué » pour la prochaine connexion
+        playerScoreboardStatus.remove(player.getUniqueId(), Boolean.TRUE);
     }
 
     @EventHandler
