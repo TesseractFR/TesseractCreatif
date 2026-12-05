@@ -4,7 +4,7 @@ import onl.tesseract.commandBuilder.CommandContext;
 import onl.tesseract.commandBuilder.CommandInstanceProvider;
 import onl.tesseract.commandBuilder.annotation.Command;
 import onl.tesseract.commandBuilder.annotation.CommandBody;
-import onl.tesseract.creative.util.Lang;
+import onl.tesseract.lib.translation.LanguageManager;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -36,9 +36,9 @@ public class BackCommand extends CommandContext implements Listener {
         Location lastLocation = lastLocations.get(sender.getUniqueId());
         if (lastLocation != null) {
             sender.teleport(lastLocation);
-            sender.sendMessage(Lang.get("creative.command.back.success", sender.getUniqueId()));
+            sender.sendMessage(LanguageManager.get("creative.command.back.success", sender.getUniqueId()));
         } else {
-            sender.sendMessage(Lang.get("creative.command.back.fail", sender.getUniqueId()));
+            sender.sendMessage(LanguageManager.get("creative.command.back.fail", sender.getUniqueId()));
         }
     }
 

@@ -38,7 +38,7 @@ import java.util.Arrays;
 import java.util.Locale;
 
 import static net.kyori.adventure.text.format.NamedTextColor.*;
-import static onl.tesseract.lib.util.ComponentExtensionsKt.append;
+import static onl.tesseract.lib.util.ComponentExtensions.append;
 
 public final class MenuMenu extends Menu {
 

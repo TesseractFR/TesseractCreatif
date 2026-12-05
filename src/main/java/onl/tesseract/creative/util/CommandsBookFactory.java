@@ -10,8 +10,8 @@ import org.bukkit.inventory.meta.BookMeta;
 
 import java.util.Objects;
 
-import static onl.tesseract.lib.util.ComponentExtensionsKt.append;
-import static onl.tesseract.lib.util.ComponentExtensionsKt.appendNewLine;
+import static onl.tesseract.lib.util.ComponentExtensions.append;
+import static onl.tesseract.lib.util.ComponentExtensions.appendNewLine;
 
 public class CommandsBookFactory {
 

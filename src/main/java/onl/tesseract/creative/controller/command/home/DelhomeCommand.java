@@ -13,7 +13,7 @@ import onl.tesseract.lib.chat.ChatFormats;
 import org.bukkit.entity.Player;
 import org.springframework.stereotype.Component;
 
-import static onl.tesseract.lib.util.ComponentExtensionsKt.append;
+import static onl.tesseract.lib.util.ComponentExtensions.append;
 
 @Command(
     name = "delhome",

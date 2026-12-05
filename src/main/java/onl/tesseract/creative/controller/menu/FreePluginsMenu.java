@@ -14,7 +14,7 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.Arrays;
 
-import static onl.tesseract.lib.util.ComponentExtensionsKt.append;
+import static onl.tesseract.lib.util.ComponentExtensions.append;
 
 public final class FreePluginsMenu extends Menu {
 

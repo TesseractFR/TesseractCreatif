@@ -21,7 +21,7 @@ import java.time.ZonedDateTime;
 import static net.kyori.adventure.text.format.NamedTextColor.*;
 import static onl.tesseract.creative.util.BeanProvider.permPackService;
 import static onl.tesseract.creative.util.BeanProvider.permissionService;
-import static onl.tesseract.lib.util.ComponentExtensionsKt.append;
+import static onl.tesseract.lib.util.ComponentExtensions.append;
 
 public final class RentPluginsMenu extends BoutiqueCoreMenu {
 

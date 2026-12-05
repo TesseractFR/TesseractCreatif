@@ -1,6 +1,5 @@
 package onl.tesseract.creative.controller.menu;
 
-import kotlin.Unit;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import onl.tesseract.core.vote.AVoteRewardMenu;
@@ -17,7 +16,7 @@ import java.util.EnumSet;
 import java.util.UUID;
 
 import static onl.tesseract.creative.util.BeanProvider.playerTimePlayedService;
-import static onl.tesseract.lib.util.ComponentExtensionsKt.plus;
+import static onl.tesseract.lib.util.ComponentExtensions.plus;
 
 public final class CreativeVoteRewardMenu extends AVoteRewardMenu {
 
@@ -57,7 +56,6 @@ public final class CreativeVoteRewardMenu extends AVoteRewardMenu {
                 if (player != null) {
                     player.sendMessage(plus(ChatFormats.VOTE, "Vous avez reçu " + amount + " lys temporels !"));
                 }
-                return Unit.INSTANCE;
             })
         );
 

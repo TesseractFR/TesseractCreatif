@@ -25,7 +25,7 @@ import static net.kyori.adventure.text.format.NamedTextColor.GRAY;
 import static onl.tesseract.creative.controller.menu.boutique.BoutiqueConstante.virtuoseItem;
 import static onl.tesseract.creative.util.BeanProvider.permissionService;
 import static onl.tesseract.creative.util.BeanProvider.playerRankService;
-import static onl.tesseract.lib.util.ComponentExtensionsKt.append;
+import static onl.tesseract.lib.util.ComponentExtensions.append;
 
 public final class CreativeBoutiqueMenu extends BoutiqueCoreMenu {
 

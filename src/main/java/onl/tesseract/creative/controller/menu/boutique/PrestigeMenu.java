@@ -19,7 +19,7 @@ import java.util.List;
 
 import static net.kyori.adventure.text.format.NamedTextColor.*;
 import static onl.tesseract.creative.util.BeanProvider.playerRankService;
-import static onl.tesseract.lib.util.ComponentExtensionsKt.append;
+import static onl.tesseract.lib.util.ComponentExtensions.append;
 
 public final class PrestigeMenu extends BoutiqueCoreMenu {
 

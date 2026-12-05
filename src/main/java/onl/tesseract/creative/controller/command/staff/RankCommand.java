@@ -14,7 +14,7 @@ import onl.tesseract.lib.command.argument.PlayerArg;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
-import static onl.tesseract.lib.util.ComponentExtensionsKt.append;
+import static onl.tesseract.lib.util.ComponentExtensions.append;
 
 @Command(name = "rank")
 @org.springframework.stereotype.Component
